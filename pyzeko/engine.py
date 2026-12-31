@@ -307,6 +307,119 @@ def _interpret_at(table: Table, res: Resolved, zcs: ZCS, type_key: str | None,
                           r_sa & ~cov_sa, r_vn & ~cov_vn, "".join(gm_left))
 
 
+# ----------------------------------------------------------------------------
+# bit-level map
+
+@dataclass
+class BitInfo:
+    key: str                 # 'SA' or 'VN'
+    bit: int
+    mask: str                # hex mask, full key width
+    keywords: list[str]      # ASW keywords that stand for this bit
+    source: str              # 'Type', 'GVN', 'SA/LA', 'Supplement' or 'Unexplained'
+    rows: list[Row] = field(default_factory=list)   # rows that set it
+    hint: bool = False       # keywords guessed from other dates (bit unexplained)
+
+    @property
+    def explained(self) -> bool:
+        return self.source != "Unexplained"
+
+
+def _and_masks(rows) -> dict[str, tuple[int, int]]:
+    masks: dict[str, list[int]] = {}
+    for r in rows:
+        if r.section == TYP or r.flag != "1" or r.is_zero or not r.asw:
+            continue
+        for kw in r.asw:
+            m = masks.get(kw)
+            if m is None:
+                masks[kw] = [r.sa_int, r.vn_int]
+            else:
+                m[0] &= r.sa_int
+                m[1] &= r.vn_int
+    return {k: (v[0], v[1]) for k, v in masks.items()}
+
+
+def _pick(masks: dict[str, tuple[int, int]], key: str, bit: int,
+          among: list[str] | None = None) -> list[str]:
+    """Keywords whose AND mask holds the bit, the most specific (fewest bits) first."""
+    idx = 0 if key == "SA" else 1
+    best, size = [], None
+    for kw in (among if among is not None else sorted(masks)):
+        m = masks.get(kw)
+        if m is None or not m[idx] >> bit & 1:
+            continue
+        n = bin(m[0]).count("1") + bin(m[1]).count("1")
+        if size is None or n < size:
+            best, size = [kw], n
+        elif n == size:
+            best.append(kw)
+    return best
+
+
+_mask_cache: dict[tuple[int, int | None], dict[str, tuple[int, int]]] = {}
+
+
+def _masks_for(table: Table, prod: int | None) -> dict[str, tuple[int, int]]:
+    """AND masks over the rows valid at ``prod`` (all rows when None).
+
+    For each keyword, the bits common to every row that carries it are what
+    the keyword itself sets. Restricting to one date matters because ZEKO
+    recycles VN bits: the same bit means different things in different years.
+    """
+    ck = (id(table), prod)
+    if ck not in _mask_cache:
+        rows = table.rows if prod is None else table.resolve(prod).rows
+        _mask_cache[ck] = _and_masks(rows)
+    return _mask_cache[ck]
+
+
+def bit_map(table: Table, zcs: ZCS, it: Interpretation | None = None) -> list[BitInfo]:
+    """Every set SA/VN bit of ``zcs`` with its keyword(s) and where it comes from."""
+    if it is None:
+        it = interpret(table, zcs)
+    at_date = _masks_for(table, it.date_from) if it.date_from is not None else {}
+    out: list[BitInfo] = []
+    for key, value, width, attr in (("SA", zcs.sa_int, 16, "sa_int"),
+                                    ("VN", zcs.vn_int, 10, "vn_int")):
+        for b in bits(value, width):
+            m = 1 << b
+            rows: list[Row] = []
+            source = "Unexplained"
+            if it.gvn is not None and getattr(it.gvn, attr) & m:
+                source, rows = "GVN", [it.gvn]
+            elif it.type_row is not None and getattr(it.type_row, attr) & m:
+                source, rows = "Type", [it.type_row]
+            else:
+                hits = [x for x in it.matches if getattr(x.row, attr) & m]
+                if hits:
+                    source = hits[0].role
+                    rows = [x.row for x in hits]
+            def self_hint(key=key, b=b) -> list[str]:
+                # VN bits are recycled over the years, so only same-date rows
+                # are trusted for them; SA bits are stable enough to look wider.
+                found = _pick(at_date, key, b)
+                if not found and key == "SA":
+                    found = _pick(_masks_for(table, None), key, b)
+                return found
+
+            hint = False
+            if rows:
+                cand: list[str] = []
+                for r in rows:
+                    if r.section != TYP:
+                        cand += [k for k in r.asw if k not in cand]
+                kws = cand if len(cand) <= 1 else (_pick(at_date, key, b, cand) or cand)
+                if not kws and key == "SA":
+                    kws = self_hint()
+                    hint = bool(kws)
+            else:
+                kws = self_hint()
+                hint = bool(kws)
+            out.append(BitInfo(key, b, bit_hex(b, width), kws, source, rows, hint))
+    return out
+
+
 def bits(value: int, width: int) -> list[int]:
     return [b for b in range(width * 4) if value >> b & 1]
 

@@ -1,6 +1,6 @@
 """Parser for ZEKO coding-key tables (``Data/<series>ZST.000``).
 
-Line grammar (latin-1, CRLF)::
+Line grammar (mixed cp850/latin-1, see decode_line; CRLF)::
 
     ;...                          comment
     I <index>                     table index
@@ -143,7 +143,7 @@ class Table:
         return sorted({r.zdate for r in self.rows if r.zdate is not None})
 
     # ------------------------------------------------------------------
-    def resolve(self, prod: int) -> "Resolved":
+    def resolve(self, prod: int) -> Resolved:
         """Apply ZEKO's date logic (exe 0xaf00-0xb2b2, 0xa804).
 
         A row is excluded when its flag is 'S', when its date switch does not
@@ -156,7 +156,7 @@ class Table:
             self._resolved[prod] = self._resolve(prod)
         return self._resolved[prod]
 
-    def _resolve(self, prod: int) -> "Resolved":
+    def _resolve(self, prod: int) -> Resolved:
         dist: dict[int, int] = {}
         active: list[Row] = []
         for r in self.rows:
@@ -235,6 +235,38 @@ def _xor(data: bytes) -> int:
     return x
 
 
+_RUN_RE = re.compile(rb"([\x80-\xff])\1\1+")
+
+
+def decode_line(b: bytes) -> str:
+    """Decode one table line.
+
+    The tables were edited with both DOS (cp850) and Windows (latin-1) editors,
+    sometimes within one line. Bytes 0x80-0x9F only exist in cp850 text, runs of
+    identical high bytes are cp850 box-drawing separators, 0xE1 is cp850 'ß'
+    (latin-1 'á' never occurs in German text) and 0xF8 is the degree sign.
+    Everything else is read as latin-1.
+    """
+    if max(b, default=0) < 0x80:
+        return b.decode("ascii")
+    runs = set()
+    for m in _RUN_RE.finditer(b):
+        runs.update(range(m.start(), m.end()))
+    out = []
+    for i, x in enumerate(b):
+        if x < 0x80:
+            out.append(chr(x))
+        elif i in runs or x < 0xA0:
+            out.append(bytes([x]).decode("cp850"))
+        elif x == 0xE1:
+            out.append("ß")
+        elif x == 0xF8:
+            out.append("°")
+        else:
+            out.append(chr(x))
+    return "".join(out)
+
+
 def load_table(path: str) -> Table:
     with open(path, "rb") as f:
         raw = f.read()
@@ -255,10 +287,9 @@ def load_table(path: str) -> Table:
     else:
         t.warnings.append("no checksum line")
 
-    text = raw.decode("latin-1")
     section = ""
-    for lineno, line in enumerate(text.splitlines(), 1):
-        line = line.rstrip()
+    for lineno, bline in enumerate(raw.split(b"\n"), 1):
+        line = decode_line(bline).rstrip()
         if not line:
             continue
         c = line[0]

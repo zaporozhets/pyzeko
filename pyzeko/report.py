@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import datetime
 
-from .engine import Determination, Interpretation, bit_hex, bits
+from . import i18n
+from .engine import BitInfo, Determination, Interpretation, bit_hex, bit_map, bits
+from .typeinfo import decode_type
 from .zcs import ZCS, vin_check
 from .zst import Table, fmt_zdate
 
@@ -61,36 +63,88 @@ def _head(table: Table, title: str) -> list[str]:
 def _row_line(role: str, r) -> str:
     asw = " ".join(r.asw)
     when = f" [{r.date_label()}]" if r.switch else ""
-    return f"  {role:<11} {r.key:<5} {asw:<32} {r.description}{when}"
+    return f"  {role:<11} {r.key:<5} {asw:<32} {i18n.desc(r)}{when}"
+
+
+def _type_block(tr) -> list[str]:
+    L = [f"  Type     : {tr.key}  {' '.join(tr.asw)}  {i18n.desc(tr)}"]
+    for label, value in decode_type(tr).lines()[1:]:
+        L.append(f"    {label:<15}: {value}")
+    return L
+
+
+def bit_meaning(bi: BitInfo) -> str:
+    """Plain-text meaning of one bit: keyword names, else the setting row."""
+    parts = []
+    for kw in bi.keywords:
+        info = i18n.asw_info(kw)
+        parts.append(f"{kw} = {info['name']}" if info else kw)
+    text = "; ".join(parts)
+    if bi.hint and text:
+        text = f"probably {text}"
+    if not text and bi.rows:
+        r = bi.rows[0]
+        text = f"{r.key}: {i18n.desc(r)}"
+    return text or "(unknown)"
+
+
+def bit_source(bi: BitInfo) -> str:
+    keys = [r.key for r in bi.rows if r.key != bi.source]
+    return f"{bi.source} {', '.join(keys)}" if keys else bi.source
+
+
+def _bitmap_block(bmap: list[BitInfo]) -> list[str]:
+    L = ["", "Bit map (every set SA/VN bit):",
+         f"  {'Key':<3} {'Mask':<16}  {'Source':<20} Meaning"]
+    for bi in bmap:
+        flag = "" if bi.explained else "  <-- unexplained"
+        L.append(f"  {bi.key:<3} {bi.mask:<16}  {bit_source(bi):<20} {bit_meaning(bi)}{flag}")
+    return L
+
+
+def glossary(keywords) -> list[str]:
+    L = []
+    for kw in sorted(set(keywords)):
+        info = i18n.asw_info(kw)
+        if info:
+            L.append(f"  {kw:<16} {info['name']} – {info['info']}")
+    return L
+
+
+def _glossary_block(rows, extra=()) -> list[str]:
+    kws = [k for r in rows if r.section != "TYP" for k in r.asw] + list(extra)
+    g = glossary(kws)
+    return (["", "Option keywords:"] + g) if g else []
 
 
 def determination_report(table: Table, d: Determination, vin: str | None = None) -> str:
     L = _head(table, "coding key determination")
-    tr = d.type_row
-    L += [f"  Type     : {tr.key}  {' '.join(tr.asw)}  {tr.description}",
-          f"  Date     : {fmt_zdate(d.prod)}", ""]
+    L += _type_block(d.type_row)
+    L += [f"  Date     : {fmt_zdate(d.prod)}", ""]
     L += _keys_block(d.zcs, vin)
     L += ["", "Contributions:"]
     for c in d.trace:
         L.append(_row_line(c.role, c.row) + ("  (no coding effect)" if c.row.flag == "0" else ""))
     if d.warnings:
         L += ["", "Warnings:"] + [f"  - {w}" for w in d.warnings]
+    L += _glossary_block([c.row for c in d.trace])
     return "\n".join(L) + "\n"
 
 
-def interpretation_report(table: Table, it: Interpretation, vin: str | None = None) -> str:
+def interpretation_report(table: Table, it: Interpretation, vin: str | None = None,
+                          with_bits: bool = True) -> str:
     L = _head(table, "coding key interpretation")
     L += _keys_block(it.zcs, vin)
     L.append("")
     if it.type_row:
         tr = it.type_row
-        L.append(f"  Type     : {tr.key}  {' '.join(tr.asw)}  {tr.description}")
+        L += _type_block(tr)
         others = [k for k in it.type_candidates if k != tr.key]
         if others:
             L.append(f"             (same GM type code: {', '.join(others)})")
         L.append(f"  Date     : {it.date_range_label()}  (inferred)")
         if it.gvn:
-            L.append(f"  GVN      : {it.gvn.date_label()}  {it.gvn.description}")
+            L.append(f"  GVN      : {it.gvn.date_label()}  {i18n.desc(it.gvn)}")
     else:
         L.append("  Type     : not identified")
     L += ["", "Options found:"]
@@ -108,6 +162,11 @@ def interpretation_report(table: Table, it: Interpretation, vin: str | None = No
             L.append(f"  GM digits {it.unexplained_gm}")
     for n in it.notes:
         L.append(f"  note: {n}")
+    bmap: list[BitInfo] = []
+    if with_bits and it.type_row is not None:
+        bmap = bit_map(table, it.zcs, it)
+        L += _bitmap_block(bmap)
+    L += _glossary_block([m.row for m in it.matches], [k for b in bmap for k in b.keywords])
     return "\n".join(L) + "\n"
 
 

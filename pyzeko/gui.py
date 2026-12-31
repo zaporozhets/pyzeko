@@ -5,20 +5,43 @@ from __future__ import annotations
 import re
 import sys
 
-from PyQt5.QtCore import QDate, Qt, QTimer
+from PyQt5.QtCore import QDate, QSettings, Qt, QTimer
 from PyQt5.QtGui import QColor, QFont, QGuiApplication, QKeySequence
 from PyQt5.QtPrintSupport import QPrintDialog, QPrinter
 from PyQt5.QtWidgets import (
-    QAbstractItemView, QAction, QApplication, QComboBox, QCompleter, QDateEdit, QFileDialog,
-    QFormLayout, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
-    QMainWindow, QMessageBox, QPlainTextEdit, QPushButton, QSplitter, QTableWidget,
-    QTableWidgetItem, QTabWidget, QToolBar, QVBoxLayout, QWidget,
+    QAbstractItemView,
+    QAction,
+    QActionGroup,
+    QApplication,
+    QComboBox,
+    QCompleter,
+    QDateEdit,
+    QFileDialog,
+    QFormLayout,
+    QGridLayout,
+    QGroupBox,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QPlainTextEdit,
+    QPushButton,
+    QSplitter,
+    QTableWidget,
+    QTableWidgetItem,
+    QTabWidget,
+    QToolBar,
+    QVBoxLayout,
+    QWidget,
 )
 
-from . import report
-from .engine import ZekoError, bit_hex, bits, determine, interpret
+from . import i18n, report
+from .engine import ZekoError, bit_hex, bit_map, bits, determine, interpret
+from .typeinfo import decode_type
 from .zcs import ZCS, parse_key, parse_vin, vin_check
-from .zst import ZUSATZ, Row, fmt_zdate, get_table, list_tables, zdate, zdate_to_ym
+from .zst import Row, get_table, list_tables, zdate, zdate_to_ym
 
 MONO = QFont("Monospace")
 MONO.setStyleHint(QFont.TypeWriter)
@@ -39,8 +62,27 @@ def _item(text: str, tip: str = "") -> QTableWidgetItem:
 
 
 def _row_tip(r: Row) -> str:
-    return (f"GM {r.gm}  SA {r.sa}  VN {r.vn}  flag {r.flag}\n"
-            f"{r.comment}\n(table line {r.lineno})")
+    tip = f"GM {r.gm}  SA {r.sa}  VN {r.vn}  flag {r.flag}\n"
+    if i18n.get_language() == "en" and i18n.desc(r) != r.description:
+        tip += f"German original: {r.comment}\n"
+    else:
+        tip += f"{r.comment}\n"
+    return tip + f"(table line {r.lineno})"
+
+
+def _asw_tip(asw: list[str]) -> str:
+    lines = []
+    for kw in asw:
+        info = i18n.asw_info(kw)
+        if info:
+            lines.append(f"{kw}: {info['name']} – {info['info']}")
+    return "\n".join(lines)
+
+
+def _type_html(tr: Row) -> str:
+    rows = "".join(f"<tr><td><b>{k}</b>&nbsp;&nbsp;</td><td>{v}</td></tr>"
+                   for k, v in decode_type(tr).lines())
+    return f"<table>{rows}</table>"
 
 
 class CheckTable(QTableWidget):
@@ -75,13 +117,16 @@ class CheckTable(QTableWidget):
             c = _item(r.key, _row_tip(r))
             c.setFlags(c.flags() | Qt.ItemIsUserCheckable)
             c.setCheckState(Qt.Checked if r.key in self.checked else Qt.Unchecked)
-            cells = [c, _item(" ".join(r.asw)), _item(r.description), _item(r.date_label())]
+            cells = [c, _item(" ".join(r.asw)), _item(i18n.desc(r)), _item(r.date_label())]
             dead = r.flag == "0" or r.is_zero
             for col, cell in enumerate(cells):
                 if dead:
                     cell.setForeground(GREY)
                 if col:
-                    cell.setToolTip(_row_tip(r) + ("\nno coding effect" if dead else ""))
+                    tip = _row_tip(r) + ("\nno coding effect" if dead else "")
+                    if col == 1 and r.asw:
+                        tip = _asw_tip(r.asw) + "\n\n" + tip
+                    cell.setToolTip(tip)
                 self.setItem(i, col, cell)
         self._filling = False
 
@@ -122,7 +167,7 @@ def key_box(title: str) -> tuple[QGroupBox, list[QLabel]]:
         g.addWidget(lab, n, 1)
         btn = QPushButton("Copy")
         btn.setFixedWidth(60)
-        btn.clicked.connect(lambda _=False, l=lab: QGuiApplication.clipboard().setText(l.text()))
+        btn.clicked.connect(lambda _=False, lb=lab: QGuiApplication.clipboard().setText(lb.text()))
         g.addWidget(btn, n, 2)
         labels.append(lab)
     g.setColumnStretch(1, 1)
@@ -132,7 +177,7 @@ def key_box(title: str) -> tuple[QGroupBox, list[QLabel]]:
 # ----------------------------------------------------------------------------
 
 class DetermineTab(QWidget):
-    def __init__(self, main: "MainWindow"):
+    def __init__(self, main: MainWindow):
         super().__init__()
         self.main = main
         self.result = None
@@ -165,6 +210,9 @@ class DetermineTab(QWidget):
         form = QFormLayout()
         form.addRow("Production date", self.date)
         form.addRow("Type", self.type_combo)
+        self.type_details = QLabel("")
+        self.type_details.setTextFormat(Qt.RichText)
+        form.addRow("", self.type_details)
         vin_row = QHBoxLayout()
         vin_row.addWidget(self.vin)
         vin_row.addWidget(self.vin_check)
@@ -232,7 +280,7 @@ class DetermineTab(QWidget):
         self.type_combo.blockSignals(True)
         self.type_combo.clear()
         for r in sorted(res.types(), key=lambda r: r.key):
-            self.type_combo.addItem(f"{r.key}  {r.description}   ({' '.join(r.asw)})", r.key)
+            self.type_combo.addItem(f"{r.key}  {i18n.desc(r)}   ({' '.join(r.asw)})", r.key)
         i = self.type_combo.findData(cur)
         self.type_combo.setCurrentIndex(i if i >= 0 else 0)
         self.type_combo.blockSignals(False)
@@ -295,7 +343,10 @@ class DetermineTab(QWidget):
             return
         self.result = d
         self.vin_value = vin
-        for lab, txt in zip(self.key_labels, d.zcs.formatted()):
+        info = decode_type(d.type_row)
+        self.type_details.setText(f"<i>{info.summary()}</i>")
+        self.type_details.setToolTip(_type_html(d.type_row))
+        for lab, txt in zip(self.key_labels, d.zcs.formatted(), strict=True):
             lab.setText(txt)
         self.report_text = report.determination_report(t, d, vin)
         self.trace.setPlainText(self.report_text)
@@ -318,7 +369,7 @@ class DetermineTab(QWidget):
 # ----------------------------------------------------------------------------
 
 class InterpretTab(QWidget):
-    def __init__(self, main: "MainWindow"):
+    def __init__(self, main: MainWindow):
         super().__init__()
         self.main = main
         self.result = None
@@ -329,7 +380,7 @@ class InterpretTab(QWidget):
 
         grid = QGridLayout()
         self.inputs, self.states = [], []
-        for n, (which, label, ph) in enumerate([
+        for n, (_which, label, ph) in enumerate([
                 ("C1", "C1  GM", "53410000-W"), ("C2", "C2  SA", "00000A000C00C4C0-S"),
                 ("C3", "C3  VN", "0000002445-U")]):
             e = QLineEdit()
@@ -382,11 +433,35 @@ class InterpretTab(QWidget):
         h.setSectionResizeMode(5, QHeaderView.ResizeToContents)
         self.matches.setColumnWidth(2, 180)
 
+        self.bitmap = QTableWidget(0, 5)
+        self.bitmap.setHorizontalHeaderLabels(["Key", "Bit mask", "Keyword(s)", "Meaning", "Source"])
+        self.bitmap.verticalHeader().hide()
+        self.bitmap.setAlternatingRowColors(True)
+        self.bitmap.setSelectionBehavior(QAbstractItemView.SelectRows)
+        h = self.bitmap.horizontalHeader()
+        for c in (0, 1, 4):
+            h.setSectionResizeMode(c, QHeaderView.ResizeToContents)
+        h.setSectionResizeMode(2, QHeaderView.Interactive)
+        h.setSectionResizeMode(3, QHeaderView.Stretch)
+        self.bitmap.setColumnWidth(2, 200)
+        self.bitmap.setFont(QFont(MONO.family(), self.font().pointSize()))
+
+        self.type_info = QLabel("")
+        self.type_info.setTextFormat(Qt.RichText)
+        self.type_info.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        self.type_info.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.type_info.setMargin(8)
+
+        self.lower = QTabWidget()
+        self.lower.addTab(self.matches, "Options")
+        self.lower.addTab(self.bitmap, "Bit map")
+        self.lower.addTab(self.type_info, "Type details")
+
         lay = QVBoxLayout(self)
         lay.addLayout(grid)
         lay.addLayout(btns)
         lay.addWidget(self.summary)
-        lay.addWidget(self.matches, 1)
+        lay.addWidget(self.lower, 1)
 
     def table_changed(self) -> None:
         self.recompute()
@@ -411,7 +486,7 @@ class InterpretTab(QWidget):
         t = self.main.table
         keys = []
         ok = True
-        for e, st, which in zip(self.inputs, self.states, ("C1", "C2", "C3")):
+        for e, st, which in zip(self.inputs, self.states, ("C1", "C2", "C3"), strict=True):
             st.setText("")
             if not e.text().strip():
                 ok = False
@@ -447,6 +522,8 @@ class InterpretTab(QWidget):
         if not ok or t is None:
             self.result = None
             self.matches.setRowCount(0)
+            self.bitmap.setRowCount(0)
+            self.type_info.setText("")
             self.summary.setText("Enter all three keys (check characters optional).")
             return
         self.zcs = ZCS(keys[0].hex, keys[1].hex, keys[2].hex)
@@ -454,18 +531,20 @@ class InterpretTab(QWidget):
         self.result = it
         self.report_text = report.interpretation_report(t, it, self.vin_value)
         self.show_result(it)
+        self.show_bits(t, it)
 
     def show_result(self, it) -> None:
         parts = []
         if it.type_row:
             tr = it.type_row
-            parts.append(f"<b>Type {tr.key}</b> – {tr.description} &nbsp; <i>{' '.join(tr.asw)}</i>")
+            parts.append(f"<b>Type {tr.key}</b> – {i18n.desc(tr)} &nbsp; <i>{' '.join(tr.asw)}</i>"
+                         f"<br>{decode_type(tr).summary()}")
             others = [k for k in it.type_candidates if k != tr.key]
             if others:
                 parts.append(f"other types with this GM code: {', '.join(others)}")
             parts.append(f"<b>Production date (inferred):</b> {it.date_range_label()}")
             if it.gvn:
-                parts.append(f"GVN: {it.gvn.date_label()} – {it.gvn.description}")
+                parts.append(f"GVN: {it.gvn.date_label()} – {i18n.desc(it.gvn)}")
         else:
             parts.append(f"<span style='{RED}'><b>Type not identified.</b> "
                          f"{' '.join(it.notes)}</span>")
@@ -487,9 +566,35 @@ class InterpretTab(QWidget):
             b += [f"VN {bit_hex(x, 10)}" for x in bits(m.new_vn, 10)]
             if m.gm_part:
                 b.append(f"GM {r.gm}")
-            cells = [m.role, r.key, " ".join(r.asw), r.description, r.date_label(), ", ".join(b)]
+            cells = [m.role, r.key, " ".join(r.asw), i18n.desc(r), r.date_label(), ", ".join(b)]
             for c, txt in enumerate(cells):
-                self.matches.setItem(i, c, _item(txt, _row_tip(r)))
+                tip = _row_tip(r)
+                if c == 2 and r.asw:
+                    tip = _asw_tip(r.asw) + "\n\n" + tip
+                self.matches.setItem(i, c, _item(txt, tip))
+
+    def show_bits(self, table, it) -> None:
+        self.type_info.setText(_type_html(it.type_row) if it.type_row else "Type not identified.")
+        bmap = bit_map(table, it.zcs, it) if it.type_row else []
+        self.bitmap.setRowCount(len(bmap))
+        red = QColor(192, 57, 43)
+        for i, bi in enumerate(bmap):
+            kws = ", ".join(bi.keywords) + (" (?)" if bi.hint else "")
+            tip = _asw_tip(bi.keywords)
+            if bi.hint:
+                tip = ("Not set by a matching row: keyword guessed from other rows "
+                       "that use this bit.\n" + tip)
+            for r in bi.rows:
+                tip += f"\n\n{r.key}: {i18n.desc(r)}\n" + _row_tip(r)
+            cells = [bi.key, bi.mask, kws, report.bit_meaning(bi), report.bit_source(bi)]
+            for c, txt in enumerate(cells):
+                cell = _item(txt, tip.strip())
+                if not bi.explained:
+                    cell.setForeground(red)
+                self.bitmap.setItem(i, c, cell)
+        n_un = sum(1 for b in bmap if not b.explained)
+        self.lower.setTabText(1, f"Bit map ({len(bmap)} bits, {n_un} unexplained)" if bmap
+                              else "Bit map")
 
     def open_in_determine(self) -> None:
         if self.result is None or self.result.type_row is None:
@@ -530,6 +635,20 @@ class MainWindow(QMainWindow):
             a.triggered.connect(fn)
             tb.addAction(a)
 
+        self.settings = QSettings("pyzeko", "pyzeko")
+        lang = str(self.settings.value("language", "en"))
+        i18n.set_language(lang if lang in i18n.LANGUAGES else "en")
+        menu = self.menuBar().addMenu("&Language")
+        group = QActionGroup(self)
+        self.lang_actions = {}
+        for code, name in (("en", "English"), ("de", "Deutsch (original table texts)")):
+            a = QAction(name, self, checkable=True)
+            a.setChecked(code == i18n.get_language())
+            a.triggered.connect(lambda _=False, c=code: self.set_language(c))
+            group.addAction(a)
+            menu.addAction(a)
+            self.lang_actions[code] = a
+
         self.tabs = QTabWidget()
         self.determine_tab = DetermineTab(self)
         self.interpret_tab = InterpretTab(self)
@@ -557,6 +676,16 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(" | ".join(t.header[:3]))
         self.determine_tab.table_changed()
         self.interpret_tab.table_changed()
+
+    def set_language(self, code: str) -> None:
+        i18n.set_language(code)
+        self.settings.setValue("language", code)
+        self.lang_actions[code].setChecked(True)
+        self.determine_tab.refresh_lists()
+        self.interpret_tab.recompute()
+        self.statusBar().showMessage(
+            "Table texts: English (German original in tooltips)" if code == "en"
+            else "Table texts: German original", 4000)
 
     # ---------------------------------------------------------------- actions
     def _current(self):

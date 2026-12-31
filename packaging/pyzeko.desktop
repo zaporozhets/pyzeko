@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=pyzeko
+Comment=BMW ZCS coding key generator/decoder
+Exec=pyzeko
+Icon=pyzeko
+Terminal=false
+Categories=Utility;

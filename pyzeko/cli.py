@@ -4,7 +4,8 @@
     python3 -m pyzeko series                list available tables
     python3 -m pyzeko encode --series E39 --date 1996-02 --type DD41 \\
             --sa 302,411,534 --sup MA96,LCM5 [--vin WBA...] [--pdf out.pdf]
-    python3 -m pyzeko decode 53410000-W 00000A000C00C4C0-S 0000002445-U --series E39
+    python3 -m pyzeko decode 53410000-W 00000A000C00C4C0-S 0000002445-U --series E39 [--bits]
+    python3 -m pyzeko --lang de ...          show the original German descriptions
     python3 -m pyzeko check C1 53410000      (or C2/C3/FP <value>)
 """
 
@@ -14,7 +15,7 @@ import argparse
 import re
 import sys
 
-from . import report
+from . import i18n, report
 from .engine import ZekoError, determine, interpret
 from .zcs import ZCS, chk, parse_key, parse_vin
 from .zst import get_table, list_tables
@@ -52,6 +53,8 @@ def _vin(s: str | None) -> str | None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="pyzeko", description="BMW ZCS determination / interpretation")
     ap.add_argument("--data", help="directory with *ZST.000 tables (default: ./Data)")
+    ap.add_argument("--lang", choices=i18n.LANGUAGES, default="en",
+                    help="language of table descriptions (default: en)")
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("gui", help="start the GUI (default)")
     sub.add_parser("series", help="list tables")
@@ -75,12 +78,15 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--vin")
     d.add_argument("--report", help="write text report to file")
     d.add_argument("--pdf", help="write barcode PDF")
+    d.add_argument("--bits", action="store_true",
+                   help="also list every set SA/VN bit with its meaning")
 
     c = sub.add_parser("check", help="compute a check character")
     c.add_argument("prefix", choices=["C1", "C2", "C3", "FP"])
     c.add_argument("value")
 
     a = ap.parse_args(argv)
+    i18n.set_language(a.lang)
     if a.cmd in (None, "gui"):
         from .gui import run
         return run(a.data)
@@ -111,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"warning: {k.which} check char {k.check} is wrong, expected {k.expected}",
                       file=sys.stderr)
             zcs = ZCS(keys[0].hex, keys[1].hex, keys[2].hex)
-            text = report.interpretation_report(t, interpret(t, zcs), vin)
+            text = report.interpretation_report(t, interpret(t, zcs), vin, with_bits=a.bits)
         print(text, end="")
         if a.report:
             with open(a.report, "w", encoding="utf-8") as f:

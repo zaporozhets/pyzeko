@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyzeko"
+version = "0.1.0"
+description = "BMW ZCS (Zentraler Codier-Schlüssel) generator and decoder, a rewrite of ZEKO 4.2a"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyQt5>=5.15"]
+
+[project.scripts]
+pyzeko = "pyzeko.cli:main"
+
+[tool.setuptools]
+packages = ["pyzeko", "pyzeko.i18n"]
+
+[tool.setuptools.package-data]
+"pyzeko.i18n" = ["*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["Data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

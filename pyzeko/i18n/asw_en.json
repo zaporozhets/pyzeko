@@ -1,0 +1,1482 @@
+{
+ "ABGASNORM_EU3": {
+  "info": "Engine electronics coded for the EU3 exhaust-emission limits.",
+  "name": "Emission standard EU3"
+ },
+ "ABG_SENSOR_HALT": {
+  "info": "New mounting bracket for the airbag crash sensor; changes airbag-module coding.",
+  "name": "Airbag sensor bracket (new)"
+ },
+ "ACC": {
+  "info": "Radar-based adaptive cruise control; enables ACC functions in DME/DSC/cluster.",
+  "name": "Active Cruise Control"
+ },
+ "AHK": {
+  "info": "Trailer tow hitch; adapts driving-dynamics and lighting control for towing.",
+  "name": "Trailer hitch (driving dynamics)"
+ },
+ "AIRBAG_BF": {
+  "info": "Passenger airbag fitted; airbag electronics and warning lamp expect it.",
+  "name": "Front passenger airbag"
+ },
+ "AIRBAG_F": {
+  "info": "Driver airbag fitted (incl. airbag sport steering wheels).",
+  "name": "Driver airbag"
+ },
+ "AKT_PERS_V_CALL": {
+  "info": "Activates personal voice-call function linked to voice recognition.",
+  "name": "Personal voice calls"
+ },
+ "AK_GUWA": {
+  "info": "Audible chime when the driver's belt is not fastened.",
+  "name": "Acoustic seat-belt warning"
+ },
+ "ALARMSIGNAL": {
+  "info": "Country-specific alarm signal (e.g. Netherlands requirements).",
+  "name": "Alarm signal coding"
+ },
+ "ALARM_OPT_AL": {
+  "info": "Alarm system also flashes the low beams when triggered.",
+  "name": "Optical alarm via low beam"
+ },
+ "ALC": {
+  "info": "Adaptive Light Control: cornering (swivelling) xenon headlights.",
+  "name": "Adaptive headlights"
+ },
+ "ALLRAD": {
+  "info": "4-wheel-drive (xDrive predecessor) vehicle; affects DSC/transfer-case coding.",
+  "name": "All-wheel drive"
+ },
+ "ALPINA": {
+  "info": "Vehicle converted by Alpina; Alpina-specific coding.",
+  "name": "Alpina vehicle"
+ },
+ "ALPINA_328": {
+  "info": "Alpina variant based on the E36 328i.",
+  "name": "Alpina (E36 328-based)"
+ },
+ "ALPINA_BITURBO": {
+  "info": "Alpina Biturbo variant (E34 Alpina variant 2).",
+  "name": "Alpina Biturbo"
+ },
+ "ALPINA_ZUS_TANK": {
+  "info": "Alpina variant with additional fuel tank (E34 Alpina variant 1).",
+  "name": "Alpina additional tank"
+ },
+ "ANH_KUPPLUNG": {
+  "info": "Trailer hitch with removable head; activates trailer lighting monitoring.",
+  "name": "Trailer tow hitch"
+ },
+ "APRIL04": {
+  "info": "Bundle of production changes introduced April 2004.",
+  "name": "April 2004 production change"
+ },
+ "APRIL05": {
+  "info": "Bundle of production changes introduced April 2005.",
+  "name": "April 2005 production change"
+ },
+ "ASC": {
+  "info": "ASC(+T) traction control present.",
+  "name": "Automatic Stability Control"
+ },
+ "ASC5_M51": {
+  "info": "ASC5 unit with coding index 08h for the M51 diesel engine.",
+  "name": "ASC5 for M51 diesel"
+ },
+ "ASC_CI_03": {
+  "info": "ASC/DSC unit (MK20EI) with coding index 03.",
+  "name": "ASC coding index 03"
+ },
+ "ASC_CI_05": {
+  "info": "ASC unit software level A5.",
+  "name": "ASC coding index 05"
+ },
+ "ASC_TAKTUNG": {
+  "info": "Pulsed control of the ASC hydraulic pump-motor relay (from 12/94).",
+  "name": "ASC pulsed pump control"
+ },
+ "ASG_GETRIEBE": {
+  "info": "Sequential M gearbox / automated manual transmission.",
+  "name": "Automated manual gearbox (SMG)"
+ },
+ "AUC": {
+  "info": "Air-quality sensor switches the climate control to recirculation automatically.",
+  "name": "Automatic recirculation control"
+ },
+ "AUSSTELLFENSTER": {
+  "info": "Electrically opened rear quarter windows.",
+  "name": "Electric rear pop-out windows"
+ },
+ "AUSTRALIEN": {
+  "info": "Country version for Australia.",
+  "name": "Australia"
+ },
+ "AUS_HYDR": {
+  "info": "Exchange of the ABS/ASC hydraulic unit for a new version.",
+  "name": "Replacement hydraulic unit"
+ },
+ "AUTOMATIK": {
+  "info": "Vehicle has an automatic gearbox.",
+  "name": "Automatic transmission"
+ },
+ "AUT_4_GANG": {
+  "info": "4-speed automatic transmission (e.g. THM-R1).",
+  "name": "4-speed automatic"
+ },
+ "AUT_GM5": {
+  "info": "5-speed GM automatic transmission (GM5).",
+  "name": "5-speed GM automatic"
+ },
+ "AUX_LAMP": {
+  "info": "Add-on driving/fog lamps.",
+  "name": "Additional driving lamps"
+ },
+ "BATT_KOFFERRAUM": {
+  "info": "Battery relocated to the luggage compartment.",
+  "name": "Battery in boot"
+ },
+ "BC": {
+  "info": "On-board computer (incl. auxiliary heater/ventilation timer functions).",
+  "name": "On-board computer"
+ },
+ "BC1_CI_03": {
+  "info": "BC1 unit with coding index 03.",
+  "name": "On-board computer coding index 03"
+ },
+ "BCL_CI_02": {
+  "info": "Clock / on-board computer with coding index 02 (part 8 377 996).",
+  "name": "Clock/on-board computer CI 02"
+ },
+ "BC_BASIS": {
+  "info": "Basic on-board computer functions.",
+  "name": "Basic on-board computer"
+ },
+ "BC_HIGH": {
+  "info": "On-board computer with remote control and ventilation/auxiliary heater functions.",
+  "name": "On-board computer high"
+ },
+ "BELGIEN": {
+  "info": "Country version for Belgium.",
+  "name": "Belgium"
+ },
+ "BKA_BEGRENZUNG": {
+  "info": "Electronic throttle (EML) limits top speed to 180 km/h.",
+  "name": "Speed limiter 180 km/h"
+ },
+ "BLS_KORR": {
+  "info": "Coding correction for the Siemens brake-light switch.",
+  "name": "Brake-light switch correction"
+ },
+ "BMW_ASSIST": {
+  "info": "Telematics emergency/assistance call service.",
+  "name": "BMW Assist"
+ },
+ "BM_RADIO": {
+  "info": "Radio integrated into the on-board monitor.",
+  "name": "On-board monitor radio"
+ },
+ "BORDMONITOR": {
+  "info": "Colour on-board monitor screen (navigation/TV).",
+  "name": "On-board monitor"
+ },
+ "CAN": {
+  "info": "Instrument cluster connected via CAN bus.",
+  "name": "CAN bus instrument cluster"
+ },
+ "CCM_CI04": {
+  "info": "Check Control Module with coding index 04 (software 6.0).",
+  "name": "Check Control Module CI 04"
+ },
+ "CC_BASIS": {
+  "info": "Basic Check Control functions.",
+  "name": "Basic Check Control"
+ },
+ "CH/A": {
+  "info": "Country version for Switzerland and Austria.",
+  "name": "Switzerland / Austria"
+ },
+ "CHECK_CONTROL": {
+  "info": "Check Control warning system.",
+  "name": "Check Control"
+ },
+ "CHINA": {
+  "info": "Country version for China.",
+  "name": "China"
+ },
+ "CHRONO_PAKET": {
+  "info": "Cockpit chrono pack (extra gauges).",
+  "name": "Chrono pack"
+ },
+ "DAENEMARK": {
+  "info": "Country version for Denmark.",
+  "name": "Denmark"
+ },
+ "DAUERTON": {
+  "info": "Alarm siren sounds a continuous tone instead of intermittent.",
+  "name": "Continuous-tone alarm"
+ },
+ "DEUTSCH": {
+  "info": "Instrument/display language German.",
+  "name": "German lettering"
+ },
+ "DEUTSCHLAND": {
+  "info": "Country version for Germany.",
+  "name": "Germany"
+ },
+ "DIEBSTAHLSCHUTZ": {
+  "info": "Anti-theft protection for the navigation DVD drive.",
+  "name": "Navigation DVD anti-theft"
+ },
+ "DIRECT_RDC": {
+  "info": "Tyre pressure monitoring with wheel sensors (direct measurement).",
+  "name": "Direct tyre pressure control"
+ },
+ "DREHZAHL_MESS": {
+  "info": "Tachometer fitted.",
+  "name": "Rev counter"
+ },
+ "DROSSEL": {
+  "info": "Throttle retrofit for MK60 DSC unit at the dealer.",
+  "name": "Throttle (MK60) retrofit"
+ },
+ "DSC": {
+  "info": "DSC stability control present.",
+  "name": "Dynamic Stability Control"
+ },
+ "DSC3": {
+  "info": "Dynamic Stability Control III incl. hydraulic brake assist.",
+  "name": "DSC III"
+ },
+ "DSP_CI_01": {
+  "info": "DSP sound amplifier with coding index 01h.",
+  "name": "DSP amplifier CI 01"
+ },
+ "DWA": {
+  "info": "Alarm system fitted; door/bonnet/boot monitoring and siren.",
+  "name": "Anti-theft alarm system"
+ },
+ "DWA4": {
+  "info": "Alarm system generation IV.",
+  "name": "Alarm system IV"
+ },
+ "DXC_8": {
+  "info": "DXC8 stability-control unit (successor of DSC).",
+  "name": "DSC unit DXC8"
+ },
+ "DZ06": {
+  "info": "Bundle of production changes introduced December 2006.",
+  "name": "December 2006 production change"
+ },
+ "E31": {
+  "info": "Series marker: 8 Series.",
+  "name": "Series E31"
+ },
+ "E32": {
+  "info": "Series marker: 7 Series (1986-1994).",
+  "name": "Series E32"
+ },
+ "E34": {
+  "info": "Series marker: 5 Series (1988-1996).",
+  "name": "Series E34"
+ },
+ "E36": {
+  "info": "Series marker: 3 Series / Z3.",
+  "name": "Series E36"
+ },
+ "E38": {
+  "info": "Series marker: 7 Series (1994-2001).",
+  "name": "Series E38"
+ },
+ "E39": {
+  "info": "Series marker: 5 Series (1995-2004).",
+  "name": "Series E39"
+ },
+ "E46": {
+  "info": "Series marker: 3 Series (1998-2006).",
+  "name": "Series E46"
+ },
+ "E52": {
+  "info": "Series marker: Z8.",
+  "name": "Series E52"
+ },
+ "E53": {
+  "info": "Series marker: X5.",
+  "name": "Series E53"
+ },
+ "EDC": {
+  "info": "Electronically controlled shock absorbers.",
+  "name": "Electronic Damper Control"
+ },
+ "EDC3P": {
+  "info": "Electronic Damper Control III+ (not a replacement for EDC III).",
+  "name": "EDC III+"
+ },
+ "EDCV": {
+  "info": "EDC variant from introduction of the stiffening cross-brace.",
+  "name": "EDC with stiffening brace"
+ },
+ "EDC_EXPORT": {
+  "info": "Export-specific damper/suspension tuning.",
+  "name": "Export suspension tuning"
+ },
+ "EG2": {
+  "info": "Diesel engine to emission stage EG2.",
+  "name": "Emission stage 2"
+ },
+ "EKM1": {
+  "info": "E31 electronic instrument cluster, key variant 1.",
+  "name": "Cluster EKM1"
+ },
+ "EKM2": {
+  "info": "E31 instrument cluster SW 84, service interval 1 year (fuel-gauge correction).",
+  "name": "Cluster EKM2"
+ },
+ "EKM3": {
+  "info": "E31 instrument cluster SW 88/94, service interval 2 years.",
+  "name": "Cluster EKM3"
+ },
+ "EL_ZUHEIZER": {
+  "info": "Electric booster heater (new-generation engines).",
+  "name": "Electric auxiliary heater"
+ },
+ "EMS_CI_03": {
+  "info": "Engine control unit with coding index 03.",
+  "name": "Engine management CI 03"
+ },
+ "ENGLAND": {
+  "info": "Country version for the UK (RHD, °C, mph).",
+  "name": "United Kingdom"
+ },
+ "ENGLISCH": {
+  "info": "Instrument/display language English.",
+  "name": "English lettering"
+ },
+ "ENTFALL_BFD": {
+  "info": "Deletion of the adaptive brake lights (brake force display).",
+  "name": "No brake force display"
+ },
+ "ENTFALL_DSC3": {
+  "info": "Deletion of DSC III.",
+  "name": "No DSC III"
+ },
+ "ENTFALL_KAT": {
+  "info": "Catalytic converter deleted (leaded-fuel markets).",
+  "name": "No catalytic converter"
+ },
+ "ENTFALL_SBK": {
+  "info": "Deletion of the belt tensioner (SBK) on 4-cylinder Compact.",
+  "name": "No seat-belt tensioner"
+ },
+ "ENTFALL_TV": {
+  "info": "TV function deleted.",
+  "name": "No TV"
+ },
+ "ENTF_FRANKREICH": {
+  "info": "Items deleted for the 330d France version.",
+  "name": "France deletion content"
+ },
+ "ENTF_NAVI": {
+  "info": "Navigation deleted.",
+  "name": "No navigation"
+ },
+ "ENTF_SEITENAIRB": {
+  "info": "Front side airbags deleted / deactivated.",
+  "name": "Side airbags deactivated"
+ },
+ "ENTF_S_AIRB_HI": {
+  "info": "Rear side airbags deleted (US).",
+  "name": "Rear side airbags deleted"
+ },
+ "ENTF_UEBERKREUZ": {
+  "info": "Alarm cannot be armed/disarmed crosswise (remote vs. key).",
+  "name": "No cross-over operation"
+ },
+ "ERL_CI03": {
+  "info": "ERL control unit with coding index 03 (spare part 1 164 899).",
+  "name": "ERL coding index 03"
+ },
+ "ERSATZRAD": {
+  "info": "Spare wheel identical to the road wheels.",
+  "name": "Full-size spare wheel"
+ },
+ "EU_UMFANG": {
+  "info": "Additional EU-specific equipment items.",
+  "name": "EU-specific content"
+ },
+ "EWS": {
+  "info": "EWS drive-away protection (immobiliser).",
+  "name": "Electronic immobiliser"
+ },
+ "EWS_CI_02": {
+  "info": "Immobiliser EWS with coding index 02.",
+  "name": "EWS coding index 02"
+ },
+ "FAHRER_2_STUFIG": {
+  "info": "Driver airbag with two-stage deployment.",
+  "name": "Two-stage driver airbag"
+ },
+ "FERNBED": {
+  "info": "Remote control for central locking / alarm.",
+  "name": "Remote control"
+ },
+ "FERNSTART": {
+  "info": "Remote engine start system.",
+  "name": "Remote start"
+ },
+ "FGR2": {
+  "info": "Cruise control unit FGR2.",
+  "name": "Cruise control FGR2"
+ },
+ "FH_FAHRZEUG": {
+  "info": "Power windows for armoured/security vehicles.",
+  "name": "Power windows (security vehicle)"
+ },
+ "FH_HINTEN": {
+  "info": "Electric windows front and rear.",
+  "name": "Power windows rear"
+ },
+ "FH_VORN": {
+  "info": "Electric front windows.",
+  "name": "Power windows front"
+ },
+ "FH_VO_LINKS": {
+  "info": "Electric window front left (security vehicle).",
+  "name": "Power window front left"
+ },
+ "FH_VO_RECHTS": {
+  "info": "Electric window front right (security vehicle).",
+  "name": "Power window front right"
+ },
+ "FIS": {
+  "info": "Radio-based interior protection (Z3).",
+  "name": "Radio interior protection"
+ },
+ "FONDMONITOR": {
+  "info": "Rear-seat entertainment screen.",
+  "name": "Rear-seat monitor"
+ },
+ "FOND_AIRBAG": {
+  "info": "Side airbags for rear passengers.",
+  "name": "Rear side airbags"
+ },
+ "FOND_GEBLAESE": {
+  "info": "Rear-compartment ventilation or air conditioning.",
+  "name": "Rear blower / A/C"
+ },
+ "FOND_MID": {
+  "info": "Rear control panel / multi-information display.",
+  "name": "Rear multifunction display"
+ },
+ "FRANKREICH": {
+  "info": "Country version for France.",
+  "name": "France"
+ },
+ "FRANZOESISCH": {
+  "info": "Instrument/display language French.",
+  "name": "French lettering"
+ },
+ "FUNKUHR": {
+  "info": "Clock synchronised by radio time signal.",
+  "name": "Radio-controlled clock"
+ },
+ "GEREGELT_KOMPR": {
+  "info": "Externally regulated air-conditioning compressor.",
+  "name": "Variable A/C compressor"
+ },
+ "GESCHW_REG": {
+  "info": "Cruise control (often with multifunction steering wheel).",
+  "name": "Cruise control"
+ },
+ "GLAS_SHD": {
+  "info": "Electric glass tilt/slide sunroof.",
+  "name": "Glass sunroof"
+ },
+ "GM3_CI04": {
+  "info": "Body control General Module III, coding index 04.",
+  "name": "General Module 3 CI 04"
+ },
+ "GM3_CI05": {
+  "info": "Body control General Module III, coding index 05.",
+  "name": "General Module 3 CI 05"
+ },
+ "GM4": {
+  "info": "ZKE IV central body electronics.",
+  "name": "General Module IV"
+ },
+ "GM5_CI_02": {
+  "info": "General Module 5 with coding index 02.",
+  "name": "General Module 5 CI 02"
+ },
+ "GOLF": {
+  "info": "Country version for the Gulf states.",
+  "name": "Gulf states"
+ },
+ "GR2_CI04": {
+  "info": "Cruise control GR2 with coding index 04.",
+  "name": "Cruise control GR2 CI 04"
+ },
+ "GR2_CI_05": {
+  "info": "Cruise control GR2 with coding index 05.",
+  "name": "Cruise control GR2 CI 05"
+ },
+ "GT_CI_02": {
+  "info": "Navigation graphics/computer with coding index 02.",
+  "name": "Navigation computer CI 02"
+ },
+ "GT_CI_03": {
+  "info": "Navigation graphics/computer with coding index 03.",
+  "name": "Navigation computer CI 03"
+ },
+ "GUWA_JAPAN": {
+  "info": "Japan-specific seat-belt warning.",
+  "name": "Japan seat-belt warning"
+ },
+ "HARDTOP": {
+  "info": "Removable hardtop (convertible).",
+  "name": "Hardtop"
+ },
+ "HEADABG": {
+  "info": "Head airbag (curtain) fitted.",
+  "name": "Head airbag"
+ },
+ "HECKKLAPPE_HYDR": {
+  "info": "Hydraulically operated tailgate/boot lid.",
+  "name": "Automatic tailgate"
+ },
+ "HFS": {
+  "info": "Heated front screen.",
+  "name": "Heated windscreen"
+ },
+ "HIFI_SYSTEM": {
+  "info": "Hi-fi active loudspeaker system.",
+  "name": "Hi-fi system"
+ },
+ "HIGHSPEED": {
+  "info": "High-speed suspension/engine tuning.",
+  "name": "High-speed tuning"
+ },
+ "HKL_FL": {
+  "info": "Retrofit of facelift tail lights.",
+  "name": "Facelift tail lights"
+ },
+ "IHKA_CI_02": {
+  "info": "IHKA climate control with coding index 02.",
+  "name": "Automatic climate control CI 02"
+ },
+ "IHKA_CI_03": {
+  "info": "IHKA climate control with coding index 03.",
+  "name": "Automatic climate control CI 03"
+ },
+ "IHKA_CI_04": {
+  "info": "IHKA climate control with coding index 04.",
+  "name": "Automatic climate control CI 04"
+ },
+ "IHKA_CI_14": {
+  "info": "IHKA climate control with coding index 14.",
+  "name": "Automatic climate control CI 14"
+ },
+ "IHK_CI02": {
+  "info": "Climate control unit with coding index 02.",
+  "name": "Climate control CI 02"
+ },
+ "IKE": {
+  "info": "Integrated instrument-cluster electronics (high version) instead of basic cluster.",
+  "name": "High instrument cluster (IKE)"
+ },
+ "IKE_CI03": {
+  "info": "IKE cluster with coding index 03 (SW 9.0).",
+  "name": "IKE coding index 03"
+ },
+ "IKE_CI05": {
+  "info": "IKE cluster with coding index 05 (SW 12.0, DS2).",
+  "name": "IKE coding index 05"
+ },
+ "INFRAROT": {
+  "info": "Infrared remote control for central locking/alarm.",
+  "name": "Infrared remote"
+ },
+ "INNENRAUMSCHUTZ": {
+  "info": "Alarm interior protection (motion sensor) and tilt sensor.",
+  "name": "Interior protection"
+ },
+ "INNENRAUMSCH_ZA": {
+  "info": "Interior protection without tilt sensor (South Africa).",
+  "name": "Interior protection, no tilt"
+ },
+ "INNENSPIEGEL": {
+  "info": "Automatic-dimming rear-view mirror.",
+  "name": "Auto-dimming interior mirror"
+ },
+ "INTENSIVR": {
+  "info": "Headlight washer with intensive-cleaning function.",
+  "name": "Intensive cleaning"
+ },
+ "INTERM_FL": {
+  "info": "Intermittent (flashing) high-beam function.",
+  "name": "Intermittent high beam"
+ },
+ "IR_FRONTSCHEIBE": {
+  "info": "Heat (infrared) reflecting climate-comfort windscreen.",
+  "name": "IR-reflecting windscreen"
+ },
+ "ISOLIERVERGL": {
+  "info": "Double insulating glass for side/rear windows.",
+  "name": "Insulating glazing"
+ },
+ "ITALIENISCH": {
+  "info": "Instrument/display language Italian.",
+  "name": "Italian lettering"
+ },
+ "ITS": {
+  "info": "Inflatable Tubular Structure head airbag.",
+  "name": "ITS head airbag"
+ },
+ "JANUAR05": {
+  "info": "Bundle of production changes introduced January 2005.",
+  "name": "January 2005 production change"
+ },
+ "JAPAN": {
+  "info": "Country version for Japan.",
+  "name": "Japan"
+ },
+ "JAPANISCH": {
+  "info": "Instrument/display language Japanese.",
+  "name": "Japanese lettering"
+ },
+ "JULI04": {
+  "info": "Bundle of production changes introduced July 2004.",
+  "name": "July 2004 production change"
+ },
+ "KANADA": {
+  "info": "Country version for Canada.",
+  "name": "Canada"
+ },
+ "KATALYSAT_ENTF": {
+  "info": "Catalytic converter deleted, leaded fuel.",
+  "name": "No catalytic converter"
+ },
+ "KBBH": {
+  "info": "E31 alarm III retrofit key variant.",
+  "name": "Alarm III key variant (KBB)"
+ },
+ "KLIMAAUTOMATIK": {
+  "info": "Automatic air conditioning (IHKA).",
+  "name": "Automatic climate control"
+ },
+ "KLIMAREGELUNG": {
+  "info": "Manually regulated air conditioning.",
+  "name": "Air conditioning"
+ },
+ "KLIMA_FRONTSCH": {
+  "info": "Heat-reflecting windscreen.",
+  "name": "Climate-comfort windscreen"
+ },
+ "KMBI_CI_03": {
+  "info": "Integrated instrument cluster coding index 03.",
+  "name": "Integrated cluster CI 03"
+ },
+ "KMBI_CI_04": {
+  "info": "Integrated instrument cluster coding index 04.",
+  "name": "Integrated cluster CI 04"
+ },
+ "KMBI_CI_10": {
+  "info": "Integrated instrument cluster coding index 10.",
+  "name": "Integrated cluster CI 10"
+ },
+ "KMBI_CI_11": {
+  "info": "Integrated instrument cluster coding index 11.",
+  "name": "Integrated cluster CI 11"
+ },
+ "KMBI_CI_12": {
+  "info": "Integrated instrument cluster coding index 12.",
+  "name": "Integrated cluster CI 12"
+ },
+ "KMB_CI_02": {
+  "info": "Instrument cluster coding index 02.",
+  "name": "Instrument cluster CI 02"
+ },
+ "KMB_CI_03": {
+  "info": "Instrument cluster coding index 03.",
+  "name": "Instrument cluster CI 03"
+ },
+ "KMB_CI_04": {
+  "info": "Instrument cluster coding index 04.",
+  "name": "Instrument cluster CI 04"
+ },
+ "KMB_CI_05": {
+  "info": "Instrument cluster coding index 05.",
+  "name": "Instrument cluster CI 05"
+ },
+ "KMB_CI_06": {
+  "info": "Instrument cluster coding index 06.",
+  "name": "Instrument cluster CI 06"
+ },
+ "KMB_CI_27": {
+  "info": "Redesigned instrument cluster coding index 27.",
+  "name": "Instrument cluster CI 27"
+ },
+ "KMB_LOW": {
+  "info": "Basic instrument cluster with fuel-range calculation.",
+  "name": "Low-line instrument cluster"
+ },
+ "KM_TACHO": {
+  "info": "Speedometer in kilometres per hour (export).",
+  "name": "km/h speedometer"
+ },
+ "KOPF_AIRBAG": {
+  "info": "Head airbag (ITS / curtain).",
+  "name": "Head airbag"
+ },
+ "KOREA": {
+  "info": "Country version for Korea.",
+  "name": "Korea"
+ },
+ "KOREA_NEU": {
+  "info": "Revised country version for Korea.",
+  "name": "Korea (new)"
+ },
+ "KURZE_HA_UES": {
+  "info": "Shorter rear-axle (final-drive) ratio.",
+  "name": "Short final drive"
+ },
+ "LATENTWAERME": {
+  "info": "Latent-heat accumulator for faster warm-up.",
+  "name": "Latent-heat storage"
+ },
+ "LCM_CI_15": {
+  "info": "Light Check Module with coding index 15.",
+  "name": "Light Check Module CI 15"
+ },
+ "LCM_CI_16": {
+  "info": "Light Check Module with coding index 16.",
+  "name": "Light Check Module CI 16"
+ },
+ "LCM_CI_17": {
+  "info": "Light Check Module with coding index 17.",
+  "name": "Light Check Module CI 17"
+ },
+ "LCM_CI_18": {
+  "info": "Light Check Module with coding index 18.",
+  "name": "Light Check Module CI 18"
+ },
+ "LCM_CI_19": {
+  "info": "Light Check Module with coding index 19.",
+  "name": "Light Check Module CI 19"
+ },
+ "LCM_IV": {
+  "info": "LCM generation IV with integrated headlight range control.",
+  "name": "Light Check Module IV"
+ },
+ "LED_HECK": {
+  "info": "Retrofit LED tail lights.",
+  "name": "LED tail lights"
+ },
+ "LED_RUECKL": {
+  "info": "Retrofit LED tail lights (before PU00).",
+  "name": "LED tail lights"
+ },
+ "LENK_I_50": {
+  "info": "Steering-gear variant (ratio code 50) for 6-cylinder models.",
+  "name": "Steering variant 50"
+ },
+ "LFEDER_2_ACHS": {
+  "info": "Air suspension on front and rear axles.",
+  "name": "Two-axle air suspension"
+ },
+ "LICHT_PAKET": {
+  "info": "Interior lamp package.",
+  "name": "Light package"
+ },
+ "LINKSLENKER": {
+  "info": "Left-hand-drive body with UK coding (individual vehicle).",
+  "name": "Left-hand drive"
+ },
+ "LOW_NAVIGATION": {
+  "info": "Low-cost navigation integrated in the radio (MIR).",
+  "name": "Radio navigation"
+ },
+ "LSM": {
+  "info": "Electric steering column with memory.",
+  "name": "Steering-column memory"
+ },
+ "LSZ_CI_27": {
+  "info": "Light switch centre with coding index 27.",
+  "name": "Light switch centre CI 27"
+ },
+ "LSZ_CI_28": {
+  "info": "Light switch centre with coding index 28.",
+  "name": "Light switch centre CI 28"
+ },
+ "LSZ_CI_29": {
+  "info": "Light switch centre with coding index 29.",
+  "name": "Light switch centre CI 29"
+ },
+ "LWR_AUT": {
+  "info": "Automatic headlight range control (xenon).",
+  "name": "Automatic headlight levelling"
+ },
+ "LWR_CI_03": {
+  "info": "Headlight range control with coding index 03.",
+  "name": "Headlight levelling CI 03"
+ },
+ "LWR_MAN": {
+  "info": "Manual headlight range adjustment (low beam).",
+  "name": "Manual headlight levelling"
+ },
+ "M52B25": {
+  "info": "M52 2.5 l petrol engine.",
+  "name": "Engine M52B25"
+ },
+ "M60B40": {
+  "info": "M60 4.0 l V8 petrol engine.",
+  "name": "Engine M60B40"
+ },
+ "MAERZ00": {
+  "info": "Bundle of production changes introduced March 2000.",
+  "name": "March 2000 production change"
+ },
+ "MAERZ01": {
+  "info": "Bundle of production changes introduced March 2001.",
+  "name": "March 2001 production change"
+ },
+ "MAERZ02": {
+  "info": "Bundle of production changes introduced March 2002.",
+  "name": "March 2002 production change"
+ },
+ "MAERZ03": {
+  "info": "Bundle of production changes introduced March 2003.",
+  "name": "March 2003 production change"
+ },
+ "MAERZ04": {
+  "info": "Bundle of production changes introduced March 2004.",
+  "name": "March 2004 production change"
+ },
+ "MAERZ05": {
+  "info": "Bundle of production changes introduced March 2005.",
+  "name": "March 2005 production change"
+ },
+ "MAERZ06": {
+  "info": "Bundle of production changes introduced March 2006.",
+  "name": "March 2006 production change"
+ },
+ "MAERZ93": {
+  "info": "Bundle of production changes introduced March 1993.",
+  "name": "March 1993 production change"
+ },
+ "MAERZ96": {
+  "info": "Bundle of production changes introduced March 1996.",
+  "name": "March 1996 production change"
+ },
+ "MAERZ97": {
+  "info": "Bundle of production changes introduced March 1997.",
+  "name": "March 1997 production change"
+ },
+ "MAERZ99": {
+  "info": "Bundle of production changes introduced March 1999.",
+  "name": "March 1999 production change"
+ },
+ "MAYDAY": {
+  "info": "US emergency-call (Mayday) telematics module.",
+  "name": "Mayday module"
+ },
+ "MIKROFILTER": {
+  "info": "Cabin pollen/micro-filter.",
+  "name": "Micro-filter"
+ },
+ "MILANSTEUERUNG": {
+  "info": "Malfunction indicator lamp / on-board diagnosis control.",
+  "name": "MIL control (OBD)"
+ },
+ "MIR": {
+  "info": "Multi-information radio (MIR).",
+  "name": "Multi-information radio"
+ },
+ "MIT_3_BL": {
+  "info": "Centre high-mounted (3rd) brake light fitted.",
+  "name": "Third brake light"
+ },
+ "MK60": {
+  "info": "Teves MK60 ASC/DSC hydraulic unit.",
+  "name": "ABS/DSC unit MK60"
+ },
+ "MK60_CI_08": {
+  "info": "MK60 unit with coding index 08.",
+  "name": "MK60 coding index 08"
+ },
+ "MMC": {
+  "info": "Multi-media (CD/DVD) changer.",
+  "name": "Multi-media changer"
+ },
+ "MRS2_CI_07": {
+  "info": "Multiple Restraint System II with coding index 07.",
+  "name": "Airbag MRS2 CI 07"
+ },
+ "MRS3_CI_10": {
+  "info": "Multiple Restraint System III with coding index 10.",
+  "name": "Airbag MRS3 CI 10"
+ },
+ "MRS3_CI_31": {
+  "info": "Multiple Restraint System III with coding index 31.",
+  "name": "Airbag MRS3 CI 31"
+ },
+ "MRSZ": {
+  "info": "Multiple Restraint System (central) unit.",
+  "name": "Airbag MRSZ"
+ },
+ "M_SOUND": {
+  "info": "Individual/M audio system.",
+  "name": "Individual audio system"
+ },
+ "NAVIGATION": {
+  "info": "Navigation system.",
+  "name": "Navigation"
+ },
+ "NEBELSCHEINW": {
+  "info": "Front fog lamps.",
+  "name": "Fog lamps"
+ },
+ "NIEDERLAENDISCH": {
+  "info": "Instrument/display language Dutch.",
+  "name": "Dutch lettering"
+ },
+ "NIVEAUREG": {
+  "info": "Load-dependent rear self-levelling suspension.",
+  "name": "Self-levelling suspension"
+ },
+ "NOKIA": {
+  "info": "Phone provisions for Nokia mobile.",
+  "name": "Nokia phone provisions"
+ },
+ "NORDLAND": {
+  "info": "Country version for Nordic countries.",
+  "name": "Nordic countries"
+ },
+ "NOTARZT": {
+  "info": "Emergency-doctor vehicle (EWS coded to automatic).",
+  "name": "Emergency doctor vehicle"
+ },
+ "NRS_MUE_HALOGEN": {
+  "info": "MINI facelift halogen headlight retrofit.",
+  "name": "Retrofit halogen headlights"
+ },
+ "NRS_MUE_HECKL": {
+  "info": "MINI facelift tail light retrofit.",
+  "name": "Retrofit tail lights"
+ },
+ "NRS_MUE_XENON": {
+  "info": "MINI facelift xenon headlight retrofit.",
+  "name": "Retrofit xenon headlights"
+ },
+ "NSL": {
+  "info": "Rear fog light fitted.",
+  "name": "Rear fog light"
+ },
+ "NUR_FERNBED": {
+  "info": "Alarm can be armed/disarmed only via remote control.",
+  "name": "Arm only by remote"
+ },
+ "OFFENE_AUSFUEHR": {
+  "info": "Open (marked) emergency/police version.",
+  "name": "Marked emergency vehicle"
+ },
+ "OHNE_3_BL": {
+  "info": "Third brake light deleted.",
+  "name": "No third brake light"
+ },
+ "OHNE_APD": {
+  "info": "Deletion of wiper contact-pressure adjustment.",
+  "name": "No contact-pressure adjustment"
+ },
+ "OHNE_BF_AIRBAG": {
+  "info": "Front passenger airbag deactivated.",
+  "name": "Passenger airbag deactivated"
+ },
+ "OHNE_BF_SBR": {
+  "info": "Passenger seat-belt reminder deactivated.",
+  "name": "No passenger belt reminder"
+ },
+ "OHNE_FA_AIRBAG": {
+  "info": "Driver airbag deactivated.",
+  "name": "Driver airbag deactivated"
+ },
+ "OHNE_FA_SBR": {
+  "info": "Driver seat-belt reminder deactivated.",
+  "name": "No driver belt reminder"
+ },
+ "OHNE_FONDKLIMA": {
+  "info": "Rear heating/air conditioning deleted.",
+  "name": "No rear climate control"
+ },
+ "OHNE_ITS": {
+  "info": "Head airbag (ITS) deactivated.",
+  "name": "ITS deactivated"
+ },
+ "OH_THORAX_HI": {
+  "info": "Rear thorax (side) airbags deactivated.",
+  "name": "Rear side airbags deactivated"
+ },
+ "OSTEUROPA": {
+  "info": "Country version for Eastern Europe.",
+  "name": "Eastern Europe"
+ },
+ "OZEANIEN": {
+  "info": "Oceania radio/country version.",
+  "name": "Oceania"
+ },
+ "O_SCHEIBENUEBW": {
+  "info": "Alarm interior protection without glass monitoring.",
+  "name": "No window monitoring"
+ },
+ "PANORAMA_SD": {
+  "info": "Electric panorama glass sunroof.",
+  "name": "Panorama roof"
+ },
+ "PDC": {
+  "info": "Ultrasonic parking sensors.",
+  "name": "Park Distance Control"
+ },
+ "PDC_CI_02": {
+  "info": "Park Distance Control with coding index 02.",
+  "name": "PDC coding index 02"
+ },
+ "PDC_CI_03": {
+  "info": "Park Distance Control with coding index 03.",
+  "name": "PDC coding index 03"
+ },
+ "PROVIDER": {
+  "info": "Provisional telematics/online service provider.",
+  "name": "Telematics provider"
+ },
+ "PU00": {
+  "info": "Production update (PU) September 1999 / model year 2000.",
+  "name": "Model-year 2000 change"
+ },
+ "PU01": {
+  "info": "Production update (PU) 2001.",
+  "name": "Model-year 2001 change"
+ },
+ "PU02": {
+  "info": "Production update (PU) 2002.",
+  "name": "Model-year 2002 change"
+ },
+ "PU03": {
+  "info": "Production update (PU) 2003.",
+  "name": "Model-year 2003 change"
+ },
+ "PU04": {
+  "info": "Production update (PU) 2004.",
+  "name": "Model-year 2004 change"
+ },
+ "PU06": {
+  "info": "Production update (PU) 2006.",
+  "name": "Model-year 2006 change"
+ },
+ "PU93": {
+  "info": "Production update (PU) 1993.",
+  "name": "Model-year 1993 change"
+ },
+ "PU95": {
+  "info": "Production update (PU) 1995.",
+  "name": "Model-year 1995 change"
+ },
+ "PU96": {
+  "info": "Production update (PU) 1996.",
+  "name": "Model-year 1996 change"
+ },
+ "PU97": {
+  "info": "Production update (PU) 1997.",
+  "name": "Model-year 1997 change"
+ },
+ "PU98": {
+  "info": "Production update (PU) 1998.",
+  "name": "Model-year 1998 change"
+ },
+ "PU99": {
+  "info": "Production update (PU) 1999.",
+  "name": "Model-year 1999 change"
+ },
+ "PYRO": {
+  "info": "Pyrotechnic seat-belt pretensioners.",
+  "name": "Pyrotechnic belt tensioner"
+ },
+ "QUITT": {
+  "info": "Arming/disarming confirmation by indicators/horn (country-specific).",
+  "name": "Alarm acknowledgement"
+ },
+ "R50": {
+  "info": "Series marker: MINI.",
+  "name": "Series R50"
+ },
+ "R52_TANK": {
+  "info": "New fuel tank (MINI Convertible R52).",
+  "name": "R52 fuel tank"
+ },
+ "RADIO_C34": {
+  "info": "BMW Professional RDS radio C34.",
+  "name": "Radio C34"
+ },
+ "RADIO_CD43": {
+  "info": "BMW Business CD43 radio.",
+  "name": "Radio CD43"
+ },
+ "RADIO_CD43_ALT": {
+  "info": "Earlier BMW Business CD43 radio.",
+  "name": "Radio CD43 (old)"
+ },
+ "RADIO_NG": {
+  "info": "New-generation radio.",
+  "name": "New-generation radio"
+ },
+ "RADIO_NG_MID": {
+  "info": "New-generation radio with multi-information display.",
+  "name": "NG radio with MID"
+ },
+ "RADIO_US": {
+  "info": "BMW Business RDS \"US radio\" C33.",
+  "name": "US radio"
+ },
+ "RDKS": {
+  "info": "Tyre pressure control system (RDC).",
+  "name": "Tyre pressure control"
+ },
+ "RDW": {
+  "info": "Run-flat tyres with tyre-pressure warning.",
+  "name": "Tyre pressure warning"
+ },
+ "REGENSENSOR": {
+  "info": "Automatic rain-sensing wipers.",
+  "name": "Rain sensor"
+ },
+ "RIP_CI_02": {
+  "info": "RIP control unit coding index 02.",
+  "name": "RIP coding index 02"
+ },
+ "RPA_INAKTIV": {
+  "info": "Deletion of the flat-tyre monitor (RPA).",
+  "name": "Flat tyre monitor inactive"
+ },
+ "SBE": {
+  "info": "Passenger-seat occupancy detection for the airbag.",
+  "name": "Seat-occupancy detection"
+ },
+ "SCHLECHTWEG": {
+  "info": "Rough-road suspension/protection package.",
+  "name": "Rough-road package"
+ },
+ "SCHRITTSCHALT": {
+  "info": "Manual shift gate for the automatic transmission.",
+  "name": "Steptronic"
+ },
+ "SCHUTZGLAS": {
+  "info": "Security/protective glass.",
+  "name": "Protective glazing"
+ },
+ "SEITENAIRBAG": {
+  "info": "Front side airbags for driver and passenger.",
+  "name": "Side airbags"
+ },
+ "SEPTEMBER05": {
+  "info": "Bundle of production changes introduced September 2005.",
+  "name": "September 2005 production change"
+ },
+ "SEQ_GETRIEBE": {
+  "info": "Sequential manual gearbox.",
+  "name": "Sequential gearbox (SMG)"
+ },
+ "SEQ_M_GETRIEBE": {
+  "info": "Sequential M gearbox.",
+  "name": "Sequential M gearbox (SMG)"
+ },
+ "SERVOTRONIC": {
+  "info": "Speed-sensitive power steering.",
+  "name": "Servotronic"
+ },
+ "SERVO_2": {
+  "info": "Second-generation Servotronic.",
+  "name": "Servotronic II"
+ },
+ "SERVO_NEU": {
+  "info": "New Servotronic steering gear.",
+  "name": "New Servotronic gear"
+ },
+ "SHD": {
+  "info": "Electric tilt/slide sunroof.",
+  "name": "Sunroof"
+ },
+ "SHD_CI_03": {
+  "info": "Sunroof module coding index 03.",
+  "name": "Sunroof coding index 03"
+ },
+ "SIA2J": {
+  "info": "Service interval indicator with 2-year inspection.",
+  "name": "Service interval 2 years"
+ },
+ "SIA_EXTRA_KURZ": {
+  "info": "Service interval coded extremely short (e.g. 6,000 km).",
+  "name": "Service interval extra short"
+ },
+ "SIA_INTERVALL": {
+  "info": "Service interval coded e.g. 15,000 km / low-quality fuel regions.",
+  "name": "Service interval variant"
+ },
+ "SIA_INTERVALL2": {
+  "info": "Service interval coded e.g. 11,000 km / shorter oil service.",
+  "name": "Service interval variant 2"
+ },
+ "SIA_KURZ": {
+  "info": "Shortened service interval.",
+  "name": "Service interval short"
+ },
+ "SICHT_PAKET": {
+  "info": "Rain sensor and auto-dimming interior mirror.",
+  "name": "Visibility pack"
+ },
+ "SICH_FZG": {
+  "info": "Armoured/protected vehicle provisions.",
+  "name": "Security vehicle"
+ },
+ "SICH_FZG_UM": {
+  "info": "Conversion to security vehicle.",
+  "name": "Security vehicle conversion"
+ },
+ "SIEMENS": {
+  "info": "Phone provisions for Siemens mobile.",
+  "name": "Siemens phone provisions"
+ },
+ "SIEMENS_GSM": {
+  "info": "Siemens GSM car phone with cordless handset.",
+  "name": "Siemens GSM phone"
+ },
+ "SITZMEMORY": {
+  "info": "Electric seats with memory (driver).",
+  "name": "Seat memory"
+ },
+ "SITZMEMORY_BF": {
+  "info": "Memory for front passenger / rear seats.",
+  "name": "Passenger seat memory"
+ },
+ "SKANDINAVIEN": {
+  "info": "Country version for Scandinavia.",
+  "name": "Scandinavia"
+ },
+ "SPANIEN": {
+  "info": "Country version for Spain.",
+  "name": "Spain"
+ },
+ "SPANISCH": {
+  "info": "Instrument/display language Spanish.",
+  "name": "Spanish lettering"
+ },
+ "SPERRDIFF": {
+  "info": "Multi-plate limited-slip differential.",
+  "name": "Limited-slip differential"
+ },
+ "SPERR_VENT": {
+  "info": "Auxiliary heater with shut-off valve.",
+  "name": "Shut-off valve"
+ },
+ "SPEZ_CRASHPARAM": {
+  "info": "Changed crash parameters for the MRS2 airbag unit.",
+  "name": "Special crash parameters"
+ },
+ "SPIEGELMEMORY": {
+  "info": "Exterior mirrors with memory.",
+  "name": "Mirror memory"
+ },
+ "SPIEGELPAKET": {
+  "info": "Auto-dimming interior/exterior mirrors.",
+  "name": "Mirror package"
+ },
+ "SPORT": {
+  "info": "Sport suspension settings.",
+  "name": "Sport suspension"
+ },
+ "SPORTFAHRWERK": {
+  "info": "Sport suspension settings.",
+  "name": "Sport suspension"
+ },
+ "SPORTPAKET": {
+  "info": "M aerodynamic / sport package.",
+  "name": "M aerodynamic package"
+ },
+ "SPORTPAKET_II": {
+  "info": "M aerodynamic package II.",
+  "name": "M aerodynamic package II"
+ },
+ "SPORTSITZ": {
+  "info": "Sport seats for driver and front passenger.",
+  "name": "Sport seats"
+ },
+ "SPORT_PLUS": {
+  "info": "Sport suspension plus.",
+  "name": "Sport suspension plus"
+ },
+ "SPRACHEINGABE": {
+  "info": "Voice recognition / voice input.",
+  "name": "Voice input"
+ },
+ "STANDHEIZUNG": {
+  "info": "Fuel-burning parking heater.",
+  "name": "Auxiliary heater"
+ },
+ "STANDLUEFTUNG": {
+  "info": "Ventilation while parked (timer/remote).",
+  "name": "Parked-car ventilation"
+ },
+ "STEPTRONIC": {
+  "info": "Steptronic automatic transmission.",
+  "name": "Steptronic"
+ },
+ "SWA": {
+  "info": "Headlight washer system.",
+  "name": "Headlight washer"
+ },
+ "TAGFAHRLICHT": {
+  "info": "Daytime driving light circuit.",
+  "name": "Daytime running lights"
+ },
+ "TANK_85L": {
+  "info": "85 l fuel tank (fuel-gauge calibration).",
+  "name": "85-litre tank"
+ },
+ "TANK_90_L": {
+  "info": "90 l steel fuel tank.",
+  "name": "90-litre tank"
+ },
+ "TAXI": {
+  "info": "Taxi package.",
+  "name": "Taxi"
+ },
+ "TELEFON": {
+  "info": "Telephone provisions / car phone.",
+  "name": "Telephone"
+ },
+ "TELEMATIC_DIS": {
+  "info": "TeleService removed at dealer.",
+  "name": "TeleService disabled"
+ },
+ "TEL_BLUETOOTH": {
+  "info": "Bluetooth telephone provisions.",
+  "name": "Bluetooth phone"
+ },
+ "TEL_O_CRADLE": {
+  "info": "Bluetooth phone without phone cradle.",
+  "name": "Phone without cradle"
+ },
+ "TEL_PROF": {
+  "info": "Car telephone provisions Professional.",
+  "name": "Telephone Professional"
+ },
+ "TEL_PROF_MOD": {
+  "info": "Telephone module with Everest eject box.",
+  "name": "Phone eject box"
+ },
+ "TEL_PROF_US": {
+  "info": "US telephone/TCU incl. telematics.",
+  "name": "US telematics phone"
+ },
+ "TEL_VORB": {
+  "info": "Car telephone provisions (Bluetooth).",
+  "name": "Telephone provisions"
+ },
+ "TOENS_SPEZ": {
+  "info": "Special handling of the thermal oil-level sensor.",
+  "name": "Oil-level sensor special"
+ },
+ "TOP_HIFI": {
+  "info": "Top hi-fi loudspeaker system with DSP.",
+  "name": "Top hi-fi / DSP"
+ },
+ "TROPEN": {
+  "info": "Tropical / hot-country version.",
+  "name": "Hot countries"
+ },
+ "TUERSCHL_HEIZ": {
+  "info": "Heated door lock, mirrors and washer jets.",
+  "name": "Heated door lock"
+ },
+ "TV": {
+  "info": "TV function.",
+  "name": "TV"
+ },
+ "TV2": {
+  "info": "TV2 module.",
+  "name": "TV module 2"
+ },
+ "UEBERKREUZBED": {
+  "info": "Alarm can be armed with remote and disarmed with key (and vice versa).",
+  "name": "Cross-over operation"
+ },
+ "UEBERROLLSCHUTZ": {
+  "info": "Rollover protection system / roll bar.",
+  "name": "Rollover protection"
+ },
+ "ULS_INNENSCHUTZ": {
+  "info": "Ultrasonic alarm interior sensor.",
+  "name": "Ultrasonic interior protection"
+ },
+ "US_KENNZEICHEN": {
+  "info": "US licence-plate mounting.",
+  "name": "US licence plate"
+ },
+ "VERDECK_EL": {
+  "info": "Electro-mechanical (or hydraulic) soft top.",
+  "name": "Electric soft top"
+ },
+ "VERDECK_EL_AUT": {
+  "info": "Fully automatic soft top.",
+  "name": "Automatic soft top"
+ },
+ "VERT_GETR_SG": {
+  "info": "Transfer-case control unit (4WD).",
+  "name": "Transfer case unit"
+ },
+ "WEGFAHRSICH": {
+  "info": "Drive-away protection (country-specific).",
+  "name": "Immobiliser"
+ },
+ "WE_SPRECHANLAGE": {
+  "info": "Intercom system.",
+  "name": "Intercom"
+ },
+ "WHKL": {
+  "info": "White tail lights retrofit.",
+  "name": "White tail lights"
+ },
+ "XENON": {
+  "info": "Gas-discharge (xenon) low beam.",
+  "name": "Xenon headlights"
+ },
+ "ZA": {
+  "info": "Country version for South Africa.",
+  "name": "South Africa"
+ },
+ "ZAE": {
+  "info": "Central airbag trigger electronics (ZAE).",
+  "name": "Airbag electronics ZAE"
+ },
+ "ZAE2": {
+  "info": "Central airbag trigger electronics, generation 2.",
+  "name": "Airbag electronics ZAE2"
+ },
+ "ZAE2_CI_05": {
+  "info": "ZAE2 airbag electronics with coding index 05.",
+  "name": "ZAE2 coding index 05"
+ },
+ "ZS_DIREKT": {
+  "info": "Immobiliser approved according to AZT/TÜV.",
+  "name": "Approved immobiliser"
+ },
+ "ZV": {
+  "info": "Central locking with anti-theft protection.",
+  "name": "Central locking"
+ },
+ "ZVM": {
+  "info": "Central body/locking module (ZVM).",
+  "name": "Central locking module"
+ },
+ "ZVM_RL_US": {
+  "info": "Central locking module without soft on/off (J, GB, US, AUS, ZA).",
+  "name": "ZVM without soft on/off"
+ }
+}

@@ -46,10 +46,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements.txt
       - name: Qt system libraries
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends $QT_APT_LIBS
-      - run: pip install "PyQt5>=5.15"
+      - run: pip install -r requirements.txt
       - name: unittest
         env:
           QT_QPA_PLATFORM: offscreen
@@ -66,17 +66,24 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements.txt
       - name: Build tools and Qt system libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends file libfuse2 $QT_APT_LIBS
-          pip install "PyQt5>=5.15" pyinstaller
+          sudo apt-get install -y --no-install-recommends file libfuse2 xvfb xauth $QT_APT_LIBS
+          pip install -r requirements.txt pyinstaller
       - name: Build AppImage
         env:
           PYTHON: python
           QT_QPA_PLATFORM: offscreen
         run: packaging/build_appimage.sh
+      - name: GUI smoke test on X11 (Xvfb)
+        run: |
+          set +e
+          xvfb-run -a timeout 10 ./pyzeko-*.AppImage --appimage-extract-and-run
+          rc=$?
+          # 124 = still running when the timeout hit, i.e. the window came up and did not crash
+          if [ "$rc" -ne 124 ]; then echo "GUI exited with $rc"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: pyzeko-appimage

@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "BMW ZCS (Zentraler Codier-Schlüssel) generator and decoder, a rewrite of ZEKO 4.2a"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["PyQt5>=5.15"]
+dependencies = ["PyQt5>=5.15,<5.15.12"]  # see requirements.txt
 
 [project.scripts]
 pyzeko = "pyzeko.cli:main"

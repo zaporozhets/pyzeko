@@ -1,0 +1,3 @@
+# PyQt5 5.15.12 and 5.15.13 segfault as soon as a window is shown under X11
+# (QCoreApplication::arguments() reads freed argv), so stay on 5.15.11.
+PyQt5>=5.15,<5.15.12

@@ -17,7 +17,9 @@ python3 -m pyzeko series                # list tables
 python3 -m unittest discover -s tests   # tests (set QT_QPA_PLATFORM=offscreen for the GUI test)
 ```
 
-Needs Python 3.10+ and PyQt5 (GUI, PDF/print only; encode/decode work without it).
+Needs Python 3.10+ and PyQt5 (GUI, PDF/print only; encode/decode work without it):
+`pip install -r requirements.txt`. PyQt5 is kept below 5.15.12, because 5.15.12 and 5.15.13
+crash as soon as a window opens under X11.
 
 ## AppImage and CI
 

@@ -303,8 +303,8 @@ class Cli(unittest.TestCase):
                      "no display")
 class Gui(unittest.TestCase):
     def test_smoke(self):
-        from PyQt5.QtCore import QDate, QStandardPaths
-        from PyQt5.QtWidgets import QApplication
+        from PyQt6.QtCore import QDate, QStandardPaths
+        from PyQt6.QtWidgets import QApplication
 
         from pyzeko.gui import MainWindow
         QStandardPaths.setTestModeEnabled(True)   # keep QSettings out of the user's config

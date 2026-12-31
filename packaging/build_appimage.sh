@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build pyzeko-<version>-<arch>.AppImage in the project root.
-# Needs: python with PyQt5 + pyinstaller on PATH (or $PYTHON), curl, and the Data/ tables.
+# Needs: python with PyQt6 + pyinstaller on PATH (or $PYTHON), curl, and the Data/ tables.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

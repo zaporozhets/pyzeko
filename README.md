@@ -1,4 +1,4 @@
-# pyzeko – ZEKO 4.2a in Python/PyQt5
+# pyzeko – ZEKO 4.2a in Python/PyQt6
 
 Re-implementation of BMW's DOS tool ZEKO (coding key determination / interpretation)
 using the original tables in `Data/*ZST.000` (E31, E32, E34, E36, E38, E39, E46, E52, E53, R50).
@@ -17,15 +17,14 @@ python3 -m pyzeko series                # list tables
 python3 -m unittest discover -s tests   # tests (set QT_QPA_PLATFORM=offscreen for the GUI test)
 ```
 
-Needs Python 3.10+ and PyQt5 (GUI, PDF/print only; encode/decode work without it):
-`pip install -r requirements.txt`. PyQt5 is kept below 5.15.12, because 5.15.12 and 5.15.13
-crash as soon as a window opens under X11.
+Needs Python 3.10+ and PyQt6 6.5+ (GUI, PDF/print only; encode/decode work without it):
+`pip install -r requirements.txt`.
 
 ## AppImage and CI
 
 `packaging/build_appimage.sh` builds a self-contained `pyzeko-<version>-x86_64.AppImage`
 (PyInstaller + appimagetool; the tables and translations are bundled). It needs Python 3.11+
-with `PyQt5` and `pyinstaller` installed (set `PYTHON=` to choose the interpreter) and `curl`.
+with `PyQt6` and `pyinstaller` installed (set `PYTHON=` to choose the interpreter) and `curl`.
 The AppImage opens the GUI with no arguments and works as the CLI otherwise:
 
 ```sh

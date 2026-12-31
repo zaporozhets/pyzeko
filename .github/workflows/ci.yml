@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Runtime libraries the PyQt5 wheels need, even with the offscreen platform.
+  # Runtime libraries the PyQt6 wheels need, even with the offscreen platform.
   QT_APT_LIBS: >-
     libgl1 libegl1 libxkbcommon0 libxkbcommon-x11-0 libdbus-1-3 libfontconfig1
     libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0

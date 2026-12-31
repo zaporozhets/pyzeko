@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
             with open(a.report, "w", encoding="utf-8") as f:
                 f.write(text)
         if a.pdf:
-            from PyQt5.QtWidgets import QApplication
+            from PyQt6.QtWidgets import QApplication
             _app = QApplication.instance() or QApplication(["pyzeko"])
             report.save_barcode_pdf(a.pdf, f"ZCS {t.series}", zcs, vin)
             print(f"barcodes written to {a.pdf}")

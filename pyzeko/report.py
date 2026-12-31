@@ -185,42 +185,43 @@ def barcode_items(zcs: ZCS, vin: str | None) -> list[tuple[str, str]]:
 
 
 def paint_barcodes(printer, title: str, items: list[tuple[str, str]]) -> None:
-    from PyQt5.QtCore import QRectF, Qt
-    from PyQt5.QtGui import QFont, QPainter
+    from PyQt6.QtCore import QRectF, Qt
+    from PyQt6.QtGui import QFont, QPainter
+    from PyQt6.QtPrintSupport import QPrinter
 
     p = QPainter(printer)
     try:
-        page = printer.pageRect()
+        page = printer.pageRect(QPrinter.Unit.DevicePixel)
         dpi = printer.resolution()
         mm = dpi / 25.4
         x0, y = 15 * mm, 15 * mm
-        p.setFont(QFont("Sans", 14, QFont.Bold))
-        p.drawText(QRectF(x0, y, page.width() - 2 * x0, 10 * mm), Qt.AlignLeft, title)
+        p.setFont(QFont("Sans", 14, QFont.Weight.Bold))
+        p.drawText(QRectF(x0, y, page.width() - 2 * x0, 10 * mm), Qt.AlignmentFlag.AlignLeft, title)
         y += 14 * mm
         narrow = 0.33 * mm
         for label, payload in items:
             p.setFont(QFont("Monospace", 11))
-            p.drawText(QRectF(x0, y, page.width(), 7 * mm), Qt.AlignLeft, label)
+            p.drawText(QRectF(x0, y, page.width(), 7 * mm), Qt.AlignmentFlag.AlignLeft, label)
             y += 7 * mm
             x = x0
             h = 14 * mm
             for is_bar, w in code39_modules(payload):
                 width = w * narrow
                 if is_bar:
-                    p.fillRect(QRectF(x, y, width, h), Qt.black)
+                    p.fillRect(QRectF(x, y, width, h), Qt.GlobalColor.black)
                 x += width
             y += h + 2 * mm
             p.setFont(QFont("Monospace", 9))
-            p.drawText(QRectF(x0, y, page.width(), 6 * mm), Qt.AlignLeft, f"*{payload}*")
+            p.drawText(QRectF(x0, y, page.width(), 6 * mm), Qt.AlignmentFlag.AlignLeft, f"*{payload}*")
             y += 12 * mm
     finally:
         p.end()
 
 
 def save_barcode_pdf(path: str, title: str, zcs: ZCS, vin: str | None = None) -> None:
-    from PyQt5.QtPrintSupport import QPrinter
+    from PyQt6.QtPrintSupport import QPrinter
 
-    printer = QPrinter(QPrinter.HighResolution)
-    printer.setOutputFormat(QPrinter.PdfFormat)
+    printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+    printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
     printer.setOutputFileName(path)
     paint_barcodes(printer, title, barcode_items(zcs, vin))

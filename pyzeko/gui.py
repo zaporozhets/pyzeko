@@ -1,17 +1,15 @@
-"""PyQt5 user interface for pyzeko."""
+"""PyQt6 user interface for pyzeko."""
 
 from __future__ import annotations
 
 import re
 import sys
 
-from PyQt5.QtCore import QDate, QSettings, Qt, QTimer
-from PyQt5.QtGui import QColor, QFont, QGuiApplication, QKeySequence
-from PyQt5.QtPrintSupport import QPrintDialog, QPrinter
-from PyQt5.QtWidgets import (
+from PyQt6.QtCore import QDate, QSettings, Qt, QTimer
+from PyQt6.QtGui import QAction, QActionGroup, QColor, QFont, QGuiApplication, QKeySequence
+from PyQt6.QtPrintSupport import QPrintDialog, QPrinter
+from PyQt6.QtWidgets import (
     QAbstractItemView,
-    QAction,
-    QActionGroup,
     QApplication,
     QComboBox,
     QCompleter,
@@ -44,7 +42,7 @@ from .zcs import ZCS, parse_key, parse_vin, vin_check
 from .zst import Row, get_table, list_tables, zdate, zdate_to_ym
 
 MONO = QFont("Monospace")
-MONO.setStyleHint(QFont.TypeWriter)
+MONO.setStyleHint(QFont.StyleHint.TypeWriter)
 BIG = QFont(MONO)
 BIG.setPointSize(13)
 BIG.setBold(True)
@@ -55,7 +53,7 @@ GREEN = "color:#1e8449"
 
 def _item(text: str, tip: str = "") -> QTableWidgetItem:
     it = QTableWidgetItem(text)
-    it.setFlags(it.flags() & ~Qt.ItemIsEditable)
+    it.setFlags(it.flags() & ~Qt.ItemFlag.ItemIsEditable)
     if tip:
         it.setToolTip(tip)
     return it
@@ -94,13 +92,13 @@ class CheckTable(QTableWidget):
         super().__init__(0, len(self.COLS))
         self.setHorizontalHeaderLabels(self.COLS)
         self.verticalHeader().hide()
-        self.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.setAlternatingRowColors(True)
         h = self.horizontalHeader()
-        h.setSectionResizeMode(0, QHeaderView.ResizeToContents)
-        h.setSectionResizeMode(1, QHeaderView.Interactive)
-        h.setSectionResizeMode(2, QHeaderView.Stretch)
-        h.setSectionResizeMode(3, QHeaderView.ResizeToContents)
+        h.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        h.setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
+        h.setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
+        h.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         self.setColumnWidth(1, 170)
         self.checked: list[str] = []
         self._on_change = on_change
@@ -115,8 +113,8 @@ class CheckTable(QTableWidget):
         self.setRowCount(len(rows))
         for i, r in enumerate(rows):
             c = _item(r.key, _row_tip(r))
-            c.setFlags(c.flags() | Qt.ItemIsUserCheckable)
-            c.setCheckState(Qt.Checked if r.key in self.checked else Qt.Unchecked)
+            c.setFlags(c.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            c.setCheckState(Qt.CheckState.Checked if r.key in self.checked else Qt.CheckState.Unchecked)
             cells = [c, _item(" ".join(r.asw)), _item(i18n.desc(r)), _item(r.date_label())]
             dead = r.flag == "0" or r.is_zero
             for col, cell in enumerate(cells):
@@ -134,9 +132,9 @@ class CheckTable(QTableWidget):
         if self._filling or item.column() != 0:
             return
         key = item.text()
-        if item.checkState() == Qt.Checked and key not in self.checked:
+        if item.checkState() == Qt.CheckState.Checked and key not in self.checked:
             self.checked.append(key)
-        elif item.checkState() != Qt.Checked and key in self.checked:
+        elif item.checkState() != Qt.CheckState.Checked and key in self.checked:
             self.checked.remove(key)
         self._on_change()
 
@@ -145,7 +143,7 @@ class CheckTable(QTableWidget):
         self._filling = True
         for i in range(self.rowCount()):
             it = self.item(i, 0)
-            it.setCheckState(Qt.Checked if it.text() in self.checked else Qt.Unchecked)
+            it.setCheckState(Qt.CheckState.Checked if it.text() in self.checked else Qt.CheckState.Unchecked)
         self._filling = False
 
     def apply_filter(self, text: str) -> None:
@@ -163,7 +161,7 @@ def key_box(title: str) -> tuple[QGroupBox, list[QLabel]]:
         g.addWidget(QLabel(name), n, 0)
         lab = QLabel("–")
         lab.setFont(BIG)
-        lab.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        lab.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         g.addWidget(lab, n, 1)
         btn = QPushButton("Copy")
         btn.setFixedWidth(60)
@@ -191,9 +189,9 @@ class DetermineTab(QWidget):
 
         self.type_combo = QComboBox()
         self.type_combo.setEditable(True)
-        self.type_combo.setInsertPolicy(QComboBox.NoInsert)
-        self.type_combo.completer().setCompletionMode(QCompleter.PopupCompletion)
-        self.type_combo.completer().setFilterMode(Qt.MatchContains)
+        self.type_combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        self.type_combo.completer().setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+        self.type_combo.completer().setFilterMode(Qt.MatchFlag.MatchContains)
         self.type_combo.currentIndexChanged.connect(self.schedule)
         self.type_combo.setMinimumWidth(420)
 
@@ -211,7 +209,7 @@ class DetermineTab(QWidget):
         form.addRow("Production date", self.date)
         form.addRow("Type", self.type_combo)
         self.type_details = QLabel("")
-        self.type_details.setTextFormat(Qt.RichText)
+        self.type_details.setTextFormat(Qt.TextFormat.RichText)
         form.addRow("", self.type_details)
         vin_row = QHBoxLayout()
         vin_row.addWidget(self.vin)
@@ -238,14 +236,14 @@ class DetermineTab(QWidget):
         keys, self.key_labels = key_box("Coding key (ZCS)")
         self.trace = QPlainTextEdit(readOnly=True)
         self.trace.setFont(MONO)
-        self.trace.setLineWrapMode(QPlainTextEdit.NoWrap)
+        self.trace.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
         right = QWidget()
         rv = QVBoxLayout(right)
         rv.setContentsMargins(0, 0, 0, 0)
         rv.addWidget(keys)
         rv.addWidget(self.trace, 1)
 
-        lists = QSplitter(Qt.Vertical)
+        lists = QSplitter(Qt.Orientation.Vertical)
         lists.addWidget(sa_box)
         lists.addWidget(sup_box)
         lists.setSizes([500, 260])
@@ -255,7 +253,7 @@ class DetermineTab(QWidget):
         lv.addLayout(form)
         lv.addWidget(lists, 1)
 
-        split = QSplitter(Qt.Horizontal)
+        split = QSplitter(Qt.Orientation.Horizontal)
         split.addWidget(left)
         split.addWidget(right)
         split.setSizes([700, 560])
@@ -415,41 +413,41 @@ class InterpretTab(QWidget):
         btns.addWidget(to_det)
 
         self.summary = QLabel("")
-        self.summary.setTextFormat(Qt.RichText)
+        self.summary.setTextFormat(Qt.TextFormat.RichText)
         self.summary.setWordWrap(True)
-        self.summary.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.summary.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
 
         self.matches = QTableWidget(0, 6)
         self.matches.setHorizontalHeaderLabels(
             ["Kind", "Code", "ASW keywords", "Description", "Validity", "Bits explained"])
         self.matches.verticalHeader().hide()
         self.matches.setAlternatingRowColors(True)
-        self.matches.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.matches.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         h = self.matches.horizontalHeader()
         for c in (0, 1, 4):
-            h.setSectionResizeMode(c, QHeaderView.ResizeToContents)
-        h.setSectionResizeMode(2, QHeaderView.Interactive)
-        h.setSectionResizeMode(3, QHeaderView.Stretch)
-        h.setSectionResizeMode(5, QHeaderView.ResizeToContents)
+            h.setSectionResizeMode(c, QHeaderView.ResizeMode.ResizeToContents)
+        h.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        h.setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
+        h.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
         self.matches.setColumnWidth(2, 180)
 
         self.bitmap = QTableWidget(0, 5)
         self.bitmap.setHorizontalHeaderLabels(["Key", "Bit mask", "Keyword(s)", "Meaning", "Source"])
         self.bitmap.verticalHeader().hide()
         self.bitmap.setAlternatingRowColors(True)
-        self.bitmap.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.bitmap.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         h = self.bitmap.horizontalHeader()
         for c in (0, 1, 4):
-            h.setSectionResizeMode(c, QHeaderView.ResizeToContents)
-        h.setSectionResizeMode(2, QHeaderView.Interactive)
-        h.setSectionResizeMode(3, QHeaderView.Stretch)
+            h.setSectionResizeMode(c, QHeaderView.ResizeMode.ResizeToContents)
+        h.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        h.setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
         self.bitmap.setColumnWidth(2, 200)
         self.bitmap.setFont(QFont(MONO.family(), self.font().pointSize()))
 
         self.type_info = QLabel("")
-        self.type_info.setTextFormat(Qt.RichText)
-        self.type_info.setAlignment(Qt.AlignTop | Qt.AlignLeft)
-        self.type_info.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.type_info.setTextFormat(Qt.TextFormat.RichText)
+        self.type_info.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+        self.type_info.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.type_info.setMargin(8)
 
         self.lower = QTabWidget()
@@ -627,9 +625,9 @@ class MainWindow(QMainWindow):
         tb.addWidget(self.table_info)
         tb.addSeparator()
         for text, key, fn in [("Copy ZCS", QKeySequence("Ctrl+Shift+C"), self.copy_zcs),
-                              ("Save report…", QKeySequence.Save, self.save_report),
+                              ("Save report…", QKeySequence.StandardKey.Save, self.save_report),
                               ("Barcodes → PDF…", QKeySequence("Ctrl+E"), self.save_pdf),
-                              ("Print barcodes…", QKeySequence.Print, self.print_barcodes)]:
+                              ("Print barcodes…", QKeySequence.StandardKey.Print, self.print_barcodes)]:
             a = QAction(text, self)
             a.setShortcut(key)
             a.triggered.connect(fn)
@@ -727,8 +725,8 @@ class MainWindow(QMainWindow):
         cur = self._current()
         if not cur:
             return
-        printer = QPrinter(QPrinter.HighResolution)
-        if QPrintDialog(printer, self).exec_():
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        if QPrintDialog(printer, self).exec():
             report.paint_barcodes(printer, f"ZCS {self.table.series}",
                                   report.barcode_items(cur[0], cur[1]))
 
@@ -738,4 +736,4 @@ def run(data_dir: str | None = None) -> int:
     app.setApplicationName("pyzeko")
     w = MainWindow(data_dir)
     w.show()
-    return app.exec_()
+    return app.exec()
